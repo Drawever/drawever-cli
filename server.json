@@ -1,0 +1,54 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.drawever/drawever",
+  "title": "Drawever",
+  "description": "Drawever's AI tools: photo to anime, image generation and editing, upscaling, video and voices.",
+  "websiteUrl": "https://www.drawever.com/docs",
+  "repository": {
+    "url": "https://github.com/Drawever/drawever-cli",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "icons": [
+    {
+      "src": "https://www.drawever.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "drawever",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "DRAWEVER_API_KEY",
+          "description": "Your Drawever API key (starts with dw_). Make one at https://www.drawever.com/studio/account#api-keys",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "DRAWEVER_OUTPUT_DIR",
+          "description": "Folder where results are saved. Default: Downloads/Drawever in your home folder.",
+          "isRequired": false,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}
