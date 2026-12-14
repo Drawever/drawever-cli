@@ -1,0 +1,815 @@
+{
+ "docs": "https://www.drawever.com/docs",
+ "tools": [
+  {
+   "id": "photo-to-anime",
+   "name": "Photo to Anime",
+   "description": "Turns a photo into anime, Ghibli, manga, comic, 3D, CGI or NeonSketch art.",
+   "credits": {
+    "base": 1,
+    "pro": 3
+   },
+   "paidOnly": false,
+   "output": "image",
+   "inputs": [
+    {
+     "name": "image",
+     "type": "image",
+     "required": true,
+     "description": "The photo. A file (multipart), a data URL, or a public https link to a picture (25 MB at most)."
+    },
+    {
+     "name": "style",
+     "type": "string",
+     "required": false,
+     "values": [
+      "anime",
+      "3d",
+      "ghibli",
+      "manga",
+      "comic",
+      "cgi",
+      "neonsketch"
+     ],
+     "default": "anime",
+     "description": "The art style."
+    },
+    {
+     "name": "pro",
+     "type": "boolean",
+     "required": false,
+     "default": false,
+     "description": "Drawever Pro: better results, 3 credits instead of 1."
+    }
+   ]
+  },
+  {
+   "id": "image-editor",
+   "name": "Image Editor",
+   "description": "Edits a picture from a written instruction, or restores or colorizes an old photo.",
+   "credits": {
+    "base": 1,
+    "pro": 3,
+    "note": "restore and colorize always run on Pro (3 credits)."
+   },
+   "paidOnly": false,
+   "output": "image",
+   "inputs": [
+    {
+     "name": "image",
+     "type": "image",
+     "required": true,
+     "description": "The picture to edit. A file (multipart), a data URL, or a public https link to a picture (25 MB at most)."
+    },
+    {
+     "name": "prompt",
+     "type": "string",
+     "required": true,
+     "optionalWhen": {
+      "style": [
+       "restore",
+       "colorize"
+      ]
+     },
+     "maxLength": 2000,
+     "description": "What to change, in any language. Not used by restore and colorize."
+    },
+    {
+     "name": "style",
+     "type": "string",
+     "required": false,
+     "values": [
+      "edit",
+      "restore",
+      "colorize"
+     ],
+     "default": "edit",
+     "description": "edit follows the prompt; restore repairs an old photo; colorize adds natural color to it."
+    },
+    {
+     "name": "pro",
+     "type": "boolean",
+     "required": false,
+     "default": false,
+     "description": "Drawever Pro: better results, 3 credits instead of 1."
+    }
+   ]
+  },
+  {
+   "id": "text-to-image",
+   "name": "Image Generator",
+   "description": "Makes a picture from a description.",
+   "credits": {
+    "base": 1,
+    "pro": 3
+   },
+   "paidOnly": false,
+   "output": "image",
+   "inputs": [
+    {
+     "name": "prompt",
+     "type": "string",
+     "required": true,
+     "maxLength": 2000,
+     "description": "The picture to make, in any language."
+    },
+    {
+     "name": "aspectRatio",
+     "type": "string",
+     "required": false,
+     "values": [
+      "1:1",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "3:2",
+      "2:3"
+     ],
+     "default": "1:1",
+     "description": "The picture's shape."
+    },
+    {
+     "name": "pro",
+     "type": "boolean",
+     "required": false,
+     "default": false,
+     "description": "Drawever Pro: better results, 3 credits instead of 1."
+    }
+   ]
+  },
+  {
+   "id": "image-upscaler",
+   "name": "Image Upscaler",
+   "description": "Enlarges a picture and sharpens it, up to about 16 megapixels.",
+   "credits": {
+    "base": 1
+   },
+   "paidOnly": false,
+   "output": "image",
+   "inputs": [
+    {
+     "name": "image",
+     "type": "image",
+     "required": true,
+     "description": "The picture to enlarge. A file (multipart), a data URL, or a public https link to a picture (25 MB at most)."
+    },
+    {
+     "name": "upscale",
+     "type": "string",
+     "required": false,
+     "values": [
+      "x2",
+      "x4"
+     ],
+     "default": "x2",
+     "description": "How many times larger."
+    }
+   ]
+  },
+  {
+   "id": "background-remover",
+   "name": "Background Remover",
+   "description": "Cuts out the subject: a transparent PNG, or a new plain or blurred background (1024 px at most).",
+   "credits": {
+    "base": 2
+   },
+   "paidOnly": false,
+   "output": "image",
+   "inputs": [
+    {
+     "name": "image",
+     "type": "image",
+     "required": true,
+     "description": "The picture. A file (multipart), a data URL, or a public https link to a picture (25 MB at most)."
+    },
+    {
+     "name": "background_color",
+     "type": "string",
+     "required": false,
+     "values": [
+      "transparent",
+      "blur",
+      "white",
+      "light_gray",
+      "gray",
+      "dark_gray",
+      "black"
+     ],
+     "default": "transparent",
+     "description": "What goes behind the subject."
+    }
+   ]
+  },
+  {
+   "id": "hair-color-changer",
+   "name": "Hair Color",
+   "description": "Changes the hair color in a photo and keeps everything else.",
+   "credits": {
+    "base": 1,
+    "pro": 3
+   },
+   "paidOnly": false,
+   "output": "image",
+   "inputs": [
+    {
+     "name": "image",
+     "type": "image",
+     "required": true,
+     "description": "The photo. A file (multipart), a data URL, or a public https link to a picture (25 MB at most)."
+    },
+    {
+     "name": "color",
+     "type": "string",
+     "required": false,
+     "values": [
+      "blonde",
+      "brunette",
+      "red",
+      "black",
+      "blue",
+      "purple",
+      "pink",
+      "green",
+      "rainbow"
+     ],
+     "default": "blonde",
+     "description": "The new hair color."
+    },
+    {
+     "name": "pro",
+     "type": "boolean",
+     "required": false,
+     "default": false,
+     "description": "Drawever Pro: better results, 3 credits instead of 1."
+    }
+   ]
+  },
+  {
+   "id": "drawing-enhancer",
+   "name": "Drawing Enhancer",
+   "description": "Turns a sketch into finished artwork, keeping its lines.",
+   "credits": {
+    "base": 1,
+    "pro": 3
+   },
+   "paidOnly": false,
+   "output": "image",
+   "inputs": [
+    {
+     "name": "image",
+     "type": "image",
+     "required": true,
+     "description": "The drawing. A file (multipart), a data URL, or a public https link to a picture (25 MB at most)."
+    },
+    {
+     "name": "style",
+     "type": "string",
+     "required": false,
+     "values": [
+      "watercolor",
+      "colored-pencil",
+      "oil-painting",
+      "pastel",
+      "acrylic",
+      "marker",
+      "neonsketch"
+     ],
+     "default": "watercolor",
+     "description": "The finish."
+    },
+    {
+     "name": "pro",
+     "type": "boolean",
+     "required": false,
+     "default": false,
+     "description": "Drawever Pro: better results, 3 credits instead of 1."
+    }
+   ]
+  },
+  {
+   "id": "image-to-video",
+   "name": "Video Generator",
+   "description": "Makes a 5-second video with sound from a description, a starting picture, or both (720p; 1080p with Pro).",
+   "credits": {
+    "base": 7,
+    "pro": 15,
+    "note": "a 5-second clip."
+   },
+   "paidOnly": true,
+   "output": "video",
+   "inputs": [
+    {
+     "name": "prompt",
+     "type": "string",
+     "required": false,
+     "maxLength": 2000,
+     "description": "The video to make. Needed when there is no image; with an image only, the picture gets gentle natural motion."
+    },
+    {
+     "name": "image",
+     "type": "image",
+     "required": false,
+     "description": "The first frame (optional). A file (multipart), a data URL, or a public https link to a picture (25 MB at most)."
+    },
+    {
+     "name": "lastFrameImage",
+     "type": "image",
+     "required": false,
+     "description": "The last frame (optional, only with image). A file, a data URL, or a public https link."
+    },
+    {
+     "name": "pro",
+     "type": "boolean",
+     "required": false,
+     "default": false,
+     "description": "Drawever Pro: 1080p, 15 credits."
+    }
+   ]
+  },
+  {
+   "id": "text-to-speech",
+   "name": "Text to Speech",
+   "description": "Reads text aloud in one of 300+ voices (MP3).",
+   "credits": {
+    "base": 1,
+    "perCharacters": 150,
+    "note": "1 credit for each 150 characters, at least 1 (5,000 characters: 34 credits)."
+   },
+   "paidOnly": false,
+   "output": "audio",
+   "inputs": [
+    {
+     "name": "text",
+     "type": "string",
+     "required": true,
+     "maxLength": 5000,
+     "description": "The text to read."
+    },
+    {
+     "name": "voice_id",
+     "type": "string",
+     "required": false,
+     "values": [
+      "English_expressive_narrator",
+      "English_radiant_girl",
+      "English_magnetic_voiced_man",
+      "English_compelling_lady1",
+      "English_Aussie_Bloke",
+      "English_captivating_female1",
+      "English_Upbeat_Woman",
+      "English_Trustworth_Man",
+      "English_CalmWoman",
+      "English_UpsetGirl",
+      "English_Gentle-voiced_man",
+      "English_Whispering_girl",
+      "English_Diligent_Man",
+      "English_Graceful_Lady",
+      "English_ReservedYoungMan",
+      "English_PlayfulGirl",
+      "English_ManWithDeepVoice",
+      "English_MaturePartner",
+      "English_FriendlyPerson",
+      "English_MatureBoss",
+      "English_Debator",
+      "English_LovelyGirl",
+      "English_Steadymentor",
+      "English_Deep-VoicedGentleman",
+      "English_Wiselady",
+      "English_CaptivatingStoryteller",
+      "English_DecentYoungMan",
+      "English_SentimentalLady",
+      "English_ImposingManner",
+      "English_SadTeen",
+      "English_PassionateWarrior",
+      "English_WiseScholar",
+      "English_Soft-spokenGirl",
+      "English_SereneWoman",
+      "English_ConfidentWoman",
+      "English_PatientMan",
+      "English_Comedian",
+      "English_BossyLeader",
+      "English_Strong-WilledBoy",
+      "English_StressedLady",
+      "English_AssertiveQueen",
+      "English_AnimeCharacter",
+      "English_Jovialman",
+      "R8_ZGPYEQXJ",
+      "English_WhimsicalGirl",
+      "English_Kind-heartedGirl",
+      "Chinese (Mandarin)_Reliable_Executive",
+      "Chinese (Mandarin)_News_Anchor",
+      "Chinese (Mandarin)_Unrestrained_Young_Man",
+      "Chinese (Mandarin)_Mature_Woman",
+      "Arrogant_Miss",
+      "Robot_Armor",
+      "Chinese (Mandarin)_Kind-hearted_Antie",
+      "Chinese (Mandarin)_HK_Flight_Attendant",
+      "Chinese (Mandarin)_Humorous_Elder",
+      "Chinese (Mandarin)_Gentleman",
+      "Chinese (Mandarin)_Warm_Bestie",
+      "Chinese (Mandarin)_Stubborn_Friend",
+      "Chinese (Mandarin)_Sweet_Lady",
+      "Chinese (Mandarin)_Southern_Young_Man",
+      "Chinese (Mandarin)_Wise_Women",
+      "Chinese (Mandarin)_Gentle_Youth",
+      "Chinese (Mandarin)_Warm_Girl",
+      "Chinese (Mandarin)_Male_Announcer",
+      "Chinese (Mandarin)_Kind-hearted_Elder",
+      "Chinese (Mandarin)_Cute_Spirit",
+      "Chinese (Mandarin)_Radio_Host",
+      "Chinese (Mandarin)_Lyrical_Voice",
+      "Chinese (Mandarin)_Straightforward_Boy",
+      "Chinese (Mandarin)_Sincere_Adult",
+      "Chinese (Mandarin)_Gentle_Senior",
+      "Chinese (Mandarin)_Crisp_Girl",
+      "Chinese (Mandarin)_Pure-hearted_Boy",
+      "Chinese (Mandarin)_Soft_Girl",
+      "Chinese (Mandarin)_IntellectualGirl",
+      "Chinese (Mandarin)_Warm_HeartedGirl",
+      "Chinese (Mandarin)_Laid_BackGirl",
+      "Chinese (Mandarin)_ExplorativeGirl",
+      "Chinese (Mandarin)_Warm-HeartedAunt",
+      "Chinese (Mandarin)_BashfulGirl",
+      "Japanese_IntellectualSenior",
+      "Japanese_DecisivePrincess",
+      "Japanese_LoyalKnight",
+      "Japanese_DominantMan",
+      "Japanese_SeriousCommander",
+      "Japanese_ColdQueen",
+      "Japanese_DependableWoman",
+      "Japanese_GentleButler",
+      "Japanese_KindLady",
+      "Japanese_CalmLady",
+      "Japanese_OptimisticYouth",
+      "Japanese_GenerousIzakayaOwner",
+      "Japanese_SportyStudent",
+      "Japanese_InnocentBoy",
+      "Japanese_GracefulMaiden",
+      "Korean_AirheadedGirl",
+      "Korean_AthleticGirl",
+      "Korean_AthleticStudent",
+      "Korean_BraveAdventurer",
+      "Korean_BraveFemaleWarrior",
+      "Korean_BraveYouth",
+      "Korean_CalmGentleman",
+      "Korean_CalmLady",
+      "Korean_CaringWoman",
+      "Korean_CharmingElderSister",
+      "Korean_CharmingSister",
+      "Korean_CheerfulBoyfriend",
+      "Korean_CheerfulCoolJunior",
+      "Korean_CheerfulLittleSister",
+      "Korean_ChildhoodFriendGirl",
+      "Korean_CockyGuy",
+      "Korean_ColdGirl",
+      "Korean_ColdYoungMan",
+      "Korean_ConfidentBoss",
+      "Korean_ConsiderateSenior",
+      "Korean_DecisiveQueen",
+      "Korean_DominantMan",
+      "Korean_ElegantPrincess",
+      "Korean_EnchantingSister",
+      "Korean_EnthusiasticTeen",
+      "Korean_FriendlyBigSister",
+      "Korean_GentleBoss",
+      "Korean_GentleWoman",
+      "Korean_HaughtyLady",
+      "Korean_InnocentBoy",
+      "Korean_IntellectualMan",
+      "Korean_IntellectualSenior",
+      "Korean_LonelyWarrior",
+      "Korean_MatureLady",
+      "Korean_MysteriousGirl",
+      "Korean_OptimisticYouth",
+      "Korean_PlayboyCharmer",
+      "Korean_PossessiveMan",
+      "Korean_QuirkyGirl",
+      "Korean_ReliableSister",
+      "Korean_ReliableYouth",
+      "Korean_SassyGirl",
+      "Korean_ShyGirl",
+      "Korean_SoothingLady",
+      "Korean_StrictBoss",
+      "Korean_SweetGirl",
+      "Korean_ThoughtfulWoman",
+      "Korean_WiseElf",
+      "Korean_WiseTeacher",
+      "Spanish_SereneWoman",
+      "Spanish_MaturePartner",
+      "Spanish_CaptivatingStoryteller",
+      "Spanish_Narrator",
+      "Spanish_WiseScholar",
+      "Spanish_Kind-heartedGirl",
+      "Spanish_DeterminedManager",
+      "Spanish_BossyLeader",
+      "Spanish_ReservedYoungMan",
+      "Spanish_ConfidentWoman",
+      "Spanish_ThoughtfulMan",
+      "Spanish_Strong-WilledBoy",
+      "Spanish_SophisticatedLady",
+      "Spanish_RationalMan",
+      "Spanish_AnimeCharacter",
+      "Spanish_Deep-tonedMan",
+      "Spanish_Fussyhostess",
+      "Spanish_SincereTeen",
+      "Spanish_FrankLady",
+      "Spanish_Comedian",
+      "Spanish_Debator",
+      "Spanish_ToughBoss",
+      "Spanish_Wiselady",
+      "Spanish_Steadymentor",
+      "Spanish_Jovialman",
+      "Spanish_SantaClaus",
+      "Spanish_Rudolph",
+      "Spanish_Intonategirl",
+      "Spanish_Arnold",
+      "Spanish_Ghost",
+      "Spanish_HumorousElder",
+      "Spanish_EnergeticBoy",
+      "Spanish_WhimsicalGirl",
+      "Spanish_StrictBoss",
+      "Spanish_ReliableMan",
+      "Spanish_SereneElder",
+      "Spanish_AngryMan",
+      "Spanish_AssertiveQueen",
+      "Spanish_CaringGirlfriend",
+      "Spanish_PowerfulSoldier",
+      "Spanish_PassionateWarrior",
+      "Spanish_ChattyGirl",
+      "Spanish_RomanticHusband",
+      "Spanish_CompellingGirl",
+      "Spanish_PowerfulVeteran",
+      "Spanish_SensibleManager",
+      "Spanish_ThoughtfulLady",
+      "Portuguese_SentimentalLady",
+      "Portuguese_BossyLeader",
+      "Portuguese_Wiselady",
+      "Portuguese_Strong-WilledBoy",
+      "Portuguese_Deep-VoicedGentleman",
+      "Portuguese_UpsetGirl",
+      "Portuguese_PassionateWarrior",
+      "Portuguese_AnimeCharacter",
+      "Portuguese_ConfidentWoman",
+      "Portuguese_AngryMan",
+      "Portuguese_CaptivatingStoryteller",
+      "Portuguese_Godfather",
+      "Portuguese_ReservedYoungMan",
+      "Portuguese_SmartYoungGirl",
+      "Portuguese_Kind-heartedGirl",
+      "Portuguese_Pompouslady",
+      "Portuguese_Grinch",
+      "Portuguese_Debator",
+      "Portuguese_SweetGirl",
+      "Portuguese_AttractiveGirl",
+      "Portuguese_ThoughtfulMan",
+      "Portuguese_PlayfulGirl",
+      "Portuguese_GorgeousLady",
+      "Portuguese_LovelyLady",
+      "Portuguese_SereneWoman",
+      "Portuguese_SadTeen",
+      "Portuguese_MaturePartner",
+      "Portuguese_Comedian",
+      "Portuguese_NaughtySchoolgirl",
+      "Portuguese_Narrator",
+      "Portuguese_ToughBoss",
+      "Portuguese_Fussyhostess",
+      "Portuguese_Dramatist",
+      "Portuguese_Steadymentor",
+      "Portuguese_Jovialman",
+      "Portuguese_CharmingQueen",
+      "Portuguese_SantaClaus",
+      "Portuguese_Rudolph",
+      "Portuguese_Arnold",
+      "Portuguese_CharmingSanta",
+      "Portuguese_CharmingLady",
+      "Portuguese_Ghost",
+      "Portuguese_HumorousElder",
+      "Portuguese_CalmLeader",
+      "Portuguese_GentleTeacher",
+      "Portuguese_EnergeticBoy",
+      "Portuguese_ReliableMan",
+      "Portuguese_SereneElder",
+      "Portuguese_GrimReaper",
+      "Portuguese_AssertiveQueen",
+      "Portuguese_WhimsicalGirl",
+      "Portuguese_StressedLady",
+      "Portuguese_FriendlyNeighbor",
+      "Portuguese_CaringGirlfriend",
+      "Portuguese_PowerfulSoldier",
+      "Portuguese_FascinatingBoy",
+      "Portuguese_RomanticHusband",
+      "Portuguese_StrictBoss",
+      "Portuguese_InspiringLady",
+      "Portuguese_PlayfulSpirit",
+      "Portuguese_ElegantGirl",
+      "Portuguese_CompellingGirl",
+      "Portuguese_PowerfulVeteran",
+      "Portuguese_SensibleManager",
+      "Portuguese_ThoughtfulLady",
+      "Portuguese_TheatricalActor",
+      "Portuguese_FragileBoy",
+      "Portuguese_ChattyGirl",
+      "Portuguese_Conscientiousinstructor",
+      "Portuguese_RationalMan",
+      "Portuguese_WiseScholar",
+      "Portuguese_FrankLady",
+      "Portuguese_DeterminedManager",
+      "French_Male_Speech_New",
+      "French_Female_News Anchor",
+      "French_CasualMan",
+      "French_MovieLeadFemale",
+      "French_FemaleAnchor",
+      "French_MaleNarrator",
+      "Indonesian_SweetGirl",
+      "Indonesian_ReservedYoungMan",
+      "Indonesian_CharmingGirl",
+      "Indonesian_CalmWoman",
+      "Indonesian_ConfidentWoman",
+      "Indonesian_CaringMan",
+      "Indonesian_BossyLeader",
+      "Indonesian_DeterminedBoy",
+      "Indonesian_GentleGirl",
+      "German_FriendlyMan",
+      "German_SweetLady",
+      "German_PlayfulMan",
+      "Russian_HandsomeChildhoodFriend",
+      "Russian_BrightHeroine",
+      "Russian_AmbitiousWoman",
+      "Russian_ReliableMan",
+      "Russian_CrazyQueen",
+      "Russian_PessimisticGirl",
+      "Russian_AttractiveGuy",
+      "Russian_Bad-temperedBoy",
+      "Italian_BraveHeroine",
+      "Italian_Narrator",
+      "Italian_WanderingSorcerer",
+      "Italian_DiligentLeader",
+      "Dutch_kindhearted_girl",
+      "Dutch_bossy_leader",
+      "Vietnamese_kindhearted_girl",
+      "Arabic_CalmWoman",
+      "Arabic_FriendlyGuy",
+      "Turkish_CalmWoman",
+      "Turkish_Trustworthyman",
+      "Ukrainian_CalmWoman",
+      "Ukrainian_WiseScholar",
+      "Thai_male_1_sample8",
+      "Thai_male_2_sample2",
+      "Thai_female_1_sample1",
+      "Thai_female_2_sample2",
+      "Polish_male_1_sample4",
+      "Polish_male_2_sample3",
+      "Polish_female_1_sample1",
+      "Polish_female_2_sample3",
+      "Romanian_male_1_sample2",
+      "Romanian_male_2_sample1",
+      "Romanian_female_1_sample4",
+      "Romanian_female_2_sample1",
+      "greek_male_1a_v1",
+      "Greek_female_1_sample1",
+      "Greek_female_2_sample3",
+      "czech_male_1_v1",
+      "czech_female_5_v7",
+      "czech_female_2_v2",
+      "finnish_male_3_v1",
+      "finnish_male_1_v2",
+      "finnish_female_4_v1",
+      "hindi_male_1_v2",
+      "hindi_female_2_v1",
+      "hindi_female_1_v2"
+     ],
+     "default": "English_expressive_narrator",
+     "description": "The voice."
+    },
+    {
+     "name": "language",
+     "type": "string",
+     "required": false,
+     "values": [
+      "English",
+      "Chinese (Mandarin)",
+      "Japanese",
+      "Cantonese",
+      "Korean",
+      "Spanish",
+      "Portuguese",
+      "French",
+      "Indonesian",
+      "German",
+      "Russian",
+      "Italian",
+      "Dutch",
+      "Vietnamese",
+      "Arabic",
+      "Turkish",
+      "Ukrainian",
+      "Thai",
+      "Polish",
+      "Romanian",
+      "Greek",
+      "Czech",
+      "Finnish",
+      "Hindi"
+     ],
+     "default": "English",
+     "description": "The text's language."
+    },
+    {
+     "name": "emotion",
+     "type": "string",
+     "required": false,
+     "values": [
+      "auto",
+      "happy",
+      "sad",
+      "angry",
+      "fearful",
+      "disgusted",
+      "surprised",
+      "calm",
+      "fluent",
+      "neutral"
+     ],
+     "default": "auto",
+     "description": "The tone of voice."
+    }
+   ]
+  },
+  {
+   "id": "video-captions",
+   "name": "Video Captions",
+   "description": "Adds word-by-word captions to a video where someone speaks (up to 3 minutes).",
+   "credits": {
+    "base": 3,
+    "note": "no credits when nobody speaks in the video: it comes back as it was."
+   },
+   "paidOnly": false,
+   "output": "video",
+   "inputs": [
+    {
+     "name": "video",
+     "type": "video",
+     "required": true,
+     "description": "The video. A file (multipart), a data URL, or a public https link (25 MB at most)."
+    },
+    {
+     "name": "style",
+     "type": "string",
+     "required": false,
+     "values": [
+      "classic",
+      "sunset",
+      "ocean",
+      "lime",
+      "fire"
+     ],
+     "default": "classic",
+     "description": "The highlight color."
+    },
+    {
+     "name": "textSize",
+     "type": "string",
+     "required": false,
+     "values": [
+      "small",
+      "medium",
+      "large"
+     ],
+     "default": "medium",
+     "description": "The caption size."
+    },
+    {
+     "name": "position",
+     "type": "string",
+     "required": false,
+     "values": [
+      "bottom",
+      "center",
+      "top"
+     ],
+     "default": "bottom",
+     "description": "Where the captions sit."
+    },
+    {
+     "name": "animation",
+     "type": "string",
+     "required": false,
+     "values": [
+      "karaoke",
+      "word"
+     ],
+     "default": "karaoke",
+     "description": "karaoke lights each word as it is said; word shows one word at a time."
+    },
+    {
+     "name": "hint",
+     "type": "string",
+     "required": false,
+     "maxLength": 500,
+     "description": "Names or terms said in the video, to spell them right."
+    }
+   ]
+  }
+ ]
+}

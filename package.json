@@ -1,0 +1,54 @@
+{
+  "name": "drawever",
+  "version": "0.1.0",
+  "description": "Drawever's AI tools from your terminal, Claude Code, Codex, Cursor or any MCP client: photo to anime, image generation and editing, background removal, upscaling, video, text to speech, captions.",
+  "keywords": [
+    "drawever",
+    "ai",
+    "cli",
+    "mcp",
+    "mcp-server",
+    "claude-code",
+    "codex",
+    "image-generation",
+    "image-editing",
+    "photo-to-anime",
+    "background-removal",
+    "upscaler",
+    "text-to-speech",
+    "video-generation"
+  ],
+  "homepage": "https://www.drawever.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Drawever/drawever-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Drawever/drawever-cli/issues"
+  },
+  "license": "MIT",
+  "author": "Drawever",
+  "type": "module",
+  "bin": {
+    "drawever": "bin/drawever.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "mcpName": "com.drawever/drawever",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "catalog": "node scripts/update-catalog.js"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
