@@ -1,5 +1,7 @@
 # drawever
 
+[![Drawever MCP server on Glama](https://glama.ai/mcp/servers/Drawever/drawever-cli/badges/score.svg)](https://glama.ai/mcp/servers/Drawever/drawever-cli)
+
 Drawever's AI tools from your terminal, and from AI agents such as Claude Code, Codex, Cursor and Claude Desktop.
 
 Turn a photo into anime, make or edit pictures, remove backgrounds, upscale, restore old photos, make 5-second videos with sound, read text aloud and caption videos. Each run spends credits from your [Drawever](https://www.drawever.com) account. Credits come in one-time packs with no subscription.
@@ -162,5 +164,7 @@ Each saves its result as a file and answers with the path. The default folder is
 - API docs: https://www.drawever.com/docs
 - Prices: https://www.drawever.com/pricing
 - API keys: https://www.drawever.com/studio/account#api-keys
+- Official MCP Registry: `com.drawever/drawever`
+- Glama: https://glama.ai/mcp/servers/Drawever/drawever-cli
 
 MIT License
