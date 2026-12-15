@@ -1,6 +1,6 @@
 # drawever
 
-[![Drawever MCP server on Glama](https://glama.ai/mcp/servers/Drawever/drawever-cli/badges/score.svg)](https://glama.ai/mcp/servers/Drawever/drawever-cli)
+[![Drawever MCP server on Glama](https://glama.ai/mcp/servers/Drawever/drawever-cli/badges/score.svg)](https://glama.ai/mcp/servers/Drawever/drawever-cli) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/drawever/drawever-cli) [![mcptry](https://mcptry.com/badge/com.drawever/drawever)](https://mcptry.com/servers/com.drawever/drawever)
 
 Drawever's AI tools from your terminal, and from AI agents such as Claude Code, Codex, Cursor and Claude Desktop.
 
@@ -167,5 +167,7 @@ Each saves its result as a file and answers with the path. The default folder is
 - API keys: https://www.drawever.com/studio/account#api-keys
 - Official MCP Registry: `com.drawever/drawever`
 - Glama: https://glama.ai/mcp/servers/Drawever/drawever-cli
+- mcpservers.org: https://mcpservers.org/servers/drawever/drawever-cli
+- mcptry: https://mcptry.com/servers/com.drawever/drawever
 
 MIT License
