@@ -1,6 +1,6 @@
 {
   "name": "drawever",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Drawever's AI tools from your terminal, Claude Code, Codex, Cursor or any MCP client: photo to anime, image generation and editing, background removal, upscaling, video, text to speech, captions.",
   "keywords": [
     "drawever",
@@ -18,7 +18,7 @@
     "text-to-speech",
     "video-generation"
   ],
-  "homepage": "https://www.drawever.com/docs",
+  "homepage": "https://www.drawever.com/docs?section=cli",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Drawever/drawever-cli.git"

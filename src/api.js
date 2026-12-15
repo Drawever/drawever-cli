@@ -1,4 +1,4 @@
-// The Drawever API v1 (https://www.drawever.com/docs): GET /api/v1/tools, GET /api/v1/me,
+// The Drawever API v1 (https://www.drawever.com/docs?section=api): GET /api/v1/tools, GET /api/v1/me,
 // POST /api/v1/tools/{tool} (answers when done, or 202 after `wait` seconds) and GET /api/v1/jobs/{id}.
 import { apiUrl, NO_KEY_MESSAGE, VERSION } from './config.js';
 

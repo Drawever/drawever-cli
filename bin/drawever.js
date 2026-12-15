@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// drawever: Drawever's AI tools from the terminal, and an MCP server (drawever mcp). https://www.drawever.com/docs
+// drawever: Drawever's AI tools from the terminal, and an MCP server (drawever mcp). https://www.drawever.com/docs?section=cli
 const major = Number(process.versions.node.split('.')[0]);
 if (major < 18) {
   process.stderr.write(`drawever needs Node.js 18 or newer (this is ${process.versions.node}).\n`);

@@ -11,7 +11,7 @@ export const VERSION = require('../package.json').version;
 export const DEFAULT_API_URL = 'https://www.drawever.com';
 export const KEYS_PAGE = 'https://www.drawever.com/studio/account#api-keys';
 export const BUY_PAGE = 'https://www.drawever.com/studio/checkout';
-export const DOCS_PAGE = 'https://www.drawever.com/docs';
+export const DOCS_PAGE = 'https://www.drawever.com/docs?section=cli';
 
 // Keys look like dw_ followed by letters and digits
 export const KEY_SHAPE = /^dw_[A-Za-z0-9]{16,100}$/;

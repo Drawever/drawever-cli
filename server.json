@@ -3,12 +3,12 @@
   "name": "com.drawever/drawever",
   "title": "Drawever",
   "description": "Drawever's AI tools: photo to anime, image generation and editing, upscaling, video and voices.",
-  "websiteUrl": "https://www.drawever.com/docs",
+  "websiteUrl": "https://www.drawever.com/docs?section=mcp",
   "repository": {
     "url": "https://github.com/Drawever/drawever-cli",
     "source": "github"
   },
-  "version": "0.2.0",
+  "version": "0.2.1",
   "icons": [
     {
       "src": "https://www.drawever.com/apple-touch-icon.png",
@@ -29,7 +29,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "drawever",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
