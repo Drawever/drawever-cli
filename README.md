@@ -161,7 +161,8 @@ Each saves its result as a file and answers with the path. The default folder is
 
 ## Links
 
-- API docs: https://www.drawever.com/docs
+- MCP setup: https://www.drawever.com/docs?section=mcp
+- API docs: https://www.drawever.com/docs?section=api
 - Prices: https://www.drawever.com/pricing
 - API keys: https://www.drawever.com/studio/account#api-keys
 - Official MCP Registry: `com.drawever/drawever`
